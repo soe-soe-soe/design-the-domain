@@ -27,11 +27,11 @@ _Avoid_: Projekt (an aggregate of the subdomain Projekt)
 **Subdomain**:
 A part of the domain in the problem space, e.g. Genehmigung or Fristen. It is implemented by exactly one bounded context; until the code is restructured, that context may still span several folders. A functional requirement touching several subdomains belongs to the triggering one.
 _Avoid_: module, area, domain
-_Code_: folder `domain-model/problem-space/<subdomain>/`, glossary `domain-model/glossaries/<subdomain>.md`, row in `domain-model/problem-space/domain-map.md`
+_Code_: folder `domain-model/problem-space/subdomains/<subdomain>/`, glossary `domain-model/glossaries/<subdomain>.md`, row in `domain-model/problem-space/domain-map.md`
 
 **Provisional subdomain**:
 A subdomain with too little content for a folder of its own, e.g. Ausschreibung or Bau. It lives in the folder of the subdomain that hosts it today, as `subdomain-<name>/` with a README describing the extraction; its terms sit in their own section of the host's glossary, and the domain map lists it as provisional.
-_Code_: `domain-model/problem-space/<subdomain>/subdomain-<name>/`
+_Code_: `domain-model/problem-space/subdomains/<subdomain>/subdomain-<name>/`
 
 **Domain map**:
 The problem-space overview: every subdomain with its type (Core, Supporting, Generic), its status and the business relationships between subdomains. Maintained by hand.
@@ -55,7 +55,7 @@ _Code_: `domain-model/solution-space/structure.md`
 **Business object**:
 A central object of a subdomain that changes independently of others, e.g. Nachweis or Antrag. In the glossary it is a Business Object with an Aggregate Root; its parts (history, contacts) get no folder.
 _Avoid_: entity, record
-_Code_: folder `domain-model/problem-space/<subdomain>/<business-object>/`, section in the subdomain glossary
+_Code_: folder `domain-model/problem-space/subdomains/<subdomain>/<business-object>/`, section in the subdomain glossary
 
 **Glossary type**:
 The classification of every term of a subdomain glossary, once per space. Problem space: Subdomain, Business Object, Value, Domain Event, Command, Policy, Derived Concept, Reference Data, Role. Solution space: Bounded Context, Aggregate Root, Entity, Value Object, Invariant, Specification, Factory, Domain Event, Domain Service, Command, Query, Policy, Repository, Anti-Corruption Layer, Reference Data, Permission or –.
@@ -139,7 +139,7 @@ _Code_: tag `@open`, section `## Open` in the story or planned FR
 **Functional requirement (FR)**:
 The implemented target state of one business rule or capability (the active FR), assigned to exactly one subdomain and, if it hangs on one, to one business object. Stories change it through a planned FR; only completing the story merges the change in. It keeps no history: which stories changed it follows from the done stories that name it (`requirements.py history`). It contains no code locations: the link to the code is the test.
 _Avoid_: specification, feature
-_Code_: `domain-model/problem-space/<subdomain>/<business-object>/FR-<subdomain>-NNN-<slug>.md` (rules of a value without own business object directly in the subdomain folder), `Status: valid` or `obsolete`, template `assets/functional-requirement.md` of `functional-requirement`
+_Code_: `domain-model/problem-space/subdomains/<subdomain>/<business-object>/FR-<subdomain>-NNN-<slug>.md` (rules of a value without own business object directly in the subdomain folder), `Status: valid` or `obsolete`, template `assets/functional-requirement.md` of `functional-requirement`
 
 **Planned FR**:
 The changes of a functional requirement not implemented yet, next to the active FR in `planned/`: one file per FR for every story touching it. A line per story names the kind – new (the FR does not exist yet), edit, deletion (the whole FR becomes obsolete) – and whether the rule text changes; below stand only the scenarios a story changes, adds or drops, numbered as in the active FR. `requirements.py complete` merges one story's changes into the active FR when the story is done; `requirements.py cancel` drops them.

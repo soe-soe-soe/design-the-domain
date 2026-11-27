@@ -28,7 +28,7 @@ writes or says something names the key it follows.
 
 | Key | Meaning | Value |
 |---|---|---|
-| `problem-space` | Root of the problem space: FRs per subdomain, planned changes in `planned/` below each FR folder | `domain-model/problem-space` |
+| `problem-space` | Subdomain folders of the problem space: FRs and subdomain map per subdomain, planned changes in `planned/` below each FR folder | `domain-model/problem-space/subdomains` |
 | `requirements` | User stories: done ones in the folder, open ones (draft, ready, in-progress) in `planned/`, cancelled ones in `cancelled/` | `domain-model/problem-space/requirements` |
 | `domain-map` | Subdomains with their types and glossaries, business relationships; the index of the glossaries | `domain-model/problem-space/domain-map.md` |
 | `glossaries` | One glossary per subdomain | `domain-model/glossaries` |

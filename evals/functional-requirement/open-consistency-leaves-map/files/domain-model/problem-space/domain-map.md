@@ -6,7 +6,7 @@ Software für Projektierer: Fristen und ihre Verantwortlichen.
 
 | Subdomain | Type | Glossary | Subdomain map | Description |
 |---|---|---|---|---|
-| Fristen | open | [fristen.md](../glossaries/fristen.md) | [subdomain-map.md](fristen/subdomain-map.md) | Stichtage und ihre Erinnerungen. |
+| Fristen | open | [fristen.md](../glossaries/fristen.md) | [subdomain-map.md](subdomains/fristen/subdomain-map.md) | Stichtage und ihre Erinnerungen. |
 
 ## Relationships
 

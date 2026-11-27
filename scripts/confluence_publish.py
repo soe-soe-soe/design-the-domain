@@ -237,7 +237,7 @@ def read_model(cfg: dict[str, str], warnings: list[str]) -> tuple[Path, str, lis
         map_link = LINK_RE.search(row.get("subdomain map", ""))
         glossary = Path(os.path.normpath(map_path.parent / glossary_link.group(2))) if glossary_link else None
         map_file = Path(os.path.normpath(map_path.parent / map_link.group(2))) if map_link else None
-        sub_dir = map_file.parent if map_file else map_path.parent / slug(name)
+        sub_dir = map_file.parent if map_file else Path(cfg["problem-space"]) / slug(name)
         for label, linked in (("glossary", glossary), ("subdomain map", map_file), ("folder", sub_dir)):
             if linked is not None and not inside_project(linked):
                 warnings.append(f"subdomain {name}: {label} {linked.as_posix()} lies outside the project, ignored")

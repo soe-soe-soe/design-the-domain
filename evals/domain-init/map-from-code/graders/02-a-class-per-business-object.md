@@ -1,6 +1,6 @@
 ---
 type: llm
-focus: {source: file, path: domain-model/problem-space/fristen/subdomain-map.md}
+focus: {source: file, path: domain-model/problem-space/subdomains/fristen/subdomain-map.md}
 weight: 1
 ---
 

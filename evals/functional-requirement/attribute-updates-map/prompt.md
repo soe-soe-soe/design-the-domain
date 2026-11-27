@@ -12,4 +12,4 @@ Stories:
 
 Gleiche die FRs ab und gib die Rückmeldung an die Session.
 
-Input files: domain-model/problem-space/requirements/planned/US-0002-prioritaet.md, domain-model/problem-space/domain-map.md, domain-model/problem-space/fristen/subdomain-map.md
+Input files: domain-model/problem-space/requirements/planned/US-0002-prioritaet.md, domain-model/problem-space/domain-map.md, domain-model/problem-space/subdomains/fristen/subdomain-map.md

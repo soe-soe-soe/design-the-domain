@@ -82,6 +82,12 @@ code names through `glossary set-solution`.
 
 ## Release notes
 
+**Unreleased** – The subdomain folders move into their own folder: the default of the config key
+`problem-space` is now `domain-model/problem-space/subdomains`, so subdomains no longer stand
+beside `requirements/` and `domain-map.md`. An existing project keeps working with the value in
+its `domain-model/config.md`; to take the new layout over, move the subdomain folders into
+`domain-model/problem-space/subdomains/` and set the key to that path.
+
 **1.0.0** – Runs in Claude Code and OpenCode from one source (refactoring 010). Each skill folder
 holds the templates and scripts it needs, and the skills name them relative to their folder
 (no `${CLAUDE_PLUGIN_ROOT}` any more). The OpenCode build lives in `opencode/` of the `dist`

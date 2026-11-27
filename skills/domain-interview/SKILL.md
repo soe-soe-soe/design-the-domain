@@ -60,7 +60,7 @@ every reference. Artifacts the ground subagent read count as read by you.
    go into `stories`.
 
 3. **After every answered round** start one subagent with the model `‹model-writer›` (leave the
-   model out for `inherit`) and wait for it; it brings `‹problem-space›/` up to date in its own
+   model out for `inherit`) and wait for it; it brings the problem space (`‹requirements›`, `‹problem-space›/`) up to date in its own
    context, so the interview stays lean. The writers put stories into `‹requirements›/planned/` and
    FR changes into the planned files next to the active FRs; an active FR stays untouched until its
    story is done. Its brief:

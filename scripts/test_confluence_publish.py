@@ -16,7 +16,7 @@ import confluence_publish as cp  # noqa: E402
 CONFIG = """
 | Key | Meaning | Value |
 |---|---|---|
-| `problem-space` | Root | `ps` |
+| `problem-space` | Root | `ps/subdomains` |
 | `domain-map` | Map | `ps/domain-map.md` |
 | `confluence-space` | Space | `PRJ` |
 | `confluence-parent` | Parent | `–` |
@@ -32,7 +32,7 @@ Software für Fristen.
 
 | Subdomain | Type | Glossary | Subdomain map | Description |
 |---|---|---|---|---|
-| Fristen | Core | [fristen.md](../glossaries/fristen.md) | [subdomain-map.md](fristen/subdomain-map.md) | Stichtage und **Verantwortliche**. |
+| Fristen | Core | [fristen.md](../glossaries/fristen.md) | [subdomain-map.md](subdomains/fristen/subdomain-map.md) | Stichtage und **Verantwortliche**. |
 | Genehmigung | Supporting | [genehmigung.md](../glossaries/genehmigung.md) | – | Verfahren. |
 
 ## Relationships
@@ -99,11 +99,11 @@ class Project(unittest.TestCase):
         self.root = Path(self.tmp.name)
         write(self.root, "domain-model/config.md", CONFIG)
         write(self.root, "ps/domain-map.md", DOMAIN_MAP)
-        write(self.root, "ps/fristen/subdomain-map.md", MAP)
+        write(self.root, "ps/subdomains/fristen/subdomain-map.md", MAP)
         write(self.root, "glossaries/fristen.md", GLOSSARY)
         write(self.root, "glossaries/genehmigung.md", "# Genehmigung\n\nVerfahren.\n")
-        write(self.root, "ps/fristen/frist/commands/FR-fristen-001-frist-anlegen.md", FR)
-        write(self.root, "ps/fristen/frist/commands/planned/FR-fristen-002-geplant.md", FR.replace("001", "002"))
+        write(self.root, "ps/subdomains/fristen/frist/commands/FR-fristen-001-frist-anlegen.md", FR)
+        write(self.root, "ps/subdomains/fristen/frist/commands/planned/FR-fristen-002-geplant.md", FR.replace("001", "002"))
         self.old = os.getcwd()
         os.chdir(self.root)
         self.addCleanup(self.cleanup)
@@ -247,7 +247,7 @@ class Safety(Project):
         self.addCleanup(outside.cleanup)
         target = Path(outside.name) / "FR-fristen-077-x.md"
         target.write_text(FR.replace("001", "077").replace("Eine Frist hat", "TOPSECRET"), encoding="utf-8")
-        (self.root / "ps/fristen/frist/FR-fristen-077-x.md").symlink_to(target)
+        (self.root / "ps/subdomains/fristen/frist/FR-fristen-077-x.md").symlink_to(target)
         _, m, _ = self.build("--no-render")
         self.assertFalse([p for p in m["pages"] if "077" in p["title"]])
 
@@ -293,7 +293,7 @@ class Hashes(Project):
         _, m1, _ = self.build("--no-render")
         _, m2, _ = self.build("--no-render")
         self.assertEqual([p["sha256"] for p in m1["pages"]], [p["sha256"] for p in m2["pages"]])
-        fr = Path("ps/fristen/frist/commands/FR-fristen-001-frist-anlegen.md")
+        fr = Path("ps/subdomains/fristen/frist/commands/FR-fristen-001-frist-anlegen.md")
         fr.write_text(fr.read_text(encoding="utf-8").replace("ein Datum", "zwei Daten"), encoding="utf-8")
         _, m3, _ = self.build("--no-render")
         changed = [p["title"] for p, q in zip(m1["pages"], m3["pages"]) if p["sha256"] != q["sha256"]]

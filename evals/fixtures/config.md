@@ -16,7 +16,7 @@ Methodology (template headings, field labels, tags, IDs, status values) stays En
 
 | Key | Meaning | Value |
 |---|---|---|
-| `problem-space` | Root of the problem space: FRs per subdomain, planned changes in `planned/` below each FR folder | `domain-model/problem-space` |
+| `problem-space` | Subdomain folders of the problem space: FRs and subdomain map per subdomain, planned changes in `planned/` below each FR folder | `domain-model/problem-space/subdomains` |
 | `requirements` | User stories: done ones in the folder, open ones (draft, ready, in-progress) in `planned/`, cancelled ones in `cancelled/` | `domain-model/problem-space/requirements` |
 | `domain-map` | Subdomains, types, business relationships | `domain-model/problem-space/domain-map.md` |
 | `glossaries` | One glossary per subdomain | `domain-model/glossaries` |

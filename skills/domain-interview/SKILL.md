@@ -59,13 +59,25 @@ every reference. Artifacts the ground subagent read count as read by you.
    requirement and what step 1 found, with `group` `false`; from round 2 on, the session's stories
    go into `stories`.
 
+   **Edge cases belong to the frontier.** For every rule or scenario the session settles, go
+   through its domain edge cases before the branch counts as visited: nothing / empty, minimum
+   and maximum, exactly on a limit (a deadline's last day), duplicate, order, and what a missing
+   or changed prerequisite does. A domain edge case is one a domain expert can state with an
+   observable outcome. Where the glossary, the answers or the ground settle the outcome
+   unambiguously, ask nothing: hand the case to the writers (step 3) as a settled edge case, so it
+   becomes a scenario or an example row of one. Where the outcome is not unambiguous, it is a
+   question of the frontier with your recommendation. Technical edge cases (null checks, type
+   bounds, internal states no user can reach) are no business of the interview; the
+   implementation adds them without a link to the problem space.
+
 3. **After every answered round** start one subagent with the model `‹model-writer›` (leave the
    model out for `inherit`) and wait for it; it brings the problem space (`‹requirements›`, `‹problem-space›/`) up to date in its own
    context, so the interview stays lean. The writers put stories into `‹requirements›/planned/` and
    FR changes into the planned files next to the active FRs; an active FR stays untouched until its
    story is done. Its brief:
 
-   > Call the Skill tool with `design-the-domain:user-story` with the answers of this round: <answers> and the requirement that
+   > Call the Skill tool with `design-the-domain:user-story` with the answers of this round: <answers>,
+   > the edge cases settled without a question: <edge cases, or none> and the requirement that
    > started the session: <requirement>. Then call it with `design-the-domain:functional-requirement` for the stories its
    > report names. Write nothing yourself; the writers do. Your last message joins both reports,
    > exactly in this form:

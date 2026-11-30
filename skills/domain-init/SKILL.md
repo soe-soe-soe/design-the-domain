@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Paths `assets/…` and `scripts/…` are relative to this skill's base directory (named when the skill loads; `<base directory>` below). Scripts run from the project root.
 
-You take the problem-space model (`‹problem-space›`, `‹glossaries›`) over from code that already
+You take the problem-space model (`‹problem-space›`, `‹domain-map›`, `‹glossaries›`) over from code that already
 exists: glossary, business objects and FRs per subdomain, the scenarios from the existing tests.
 Afterwards `design-the-domain:functional-requirement` has an existing state to find contradictions against.
 

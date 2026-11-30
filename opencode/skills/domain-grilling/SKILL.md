@@ -49,8 +49,9 @@ and what happens between rounds; you decide how it is asked. Everything you say 
   groups and puts the artifact a question rests on after its title (`❓ **Q3** - **<title>**
   (📋 FR-fristen-013/S2): …`). Write the round as JSON to a scratch file and run
   `python3 <base directory>/scripts/interview-round.py <file>` from the project root; its
-  standard output is your message for the round – change nothing in it, add nothing between the
-  questions. To change a question, change the JSON and run the script again. It needs the
+  standard output is your message for the round – copy it character for character: no rephrasing,
+  no split or merged sentences, no changed punctuation, nothing added between the questions. To
+  change a question, even only its wording, change the JSON and run the script again. It needs the
   project config; before it exists (`domain-init`, step 1) you write the format above by hand.
 - **The keys** (see the script's header): `start` – the next question number: Q1 in the first
   round, afterwards the number the previous run printed on standard error (`next question number:

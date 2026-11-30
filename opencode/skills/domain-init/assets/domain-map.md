@@ -5,6 +5,8 @@ glossary (domain-init, the glossary skill in domain-interview) adds its subdomai
 the same change, with `–` in the column Subdomain map; whoever creates the subdomain map
 (assets/subdomain-map.md: domain-init, functional-requirement) sets its link. functional-requirement adds subdomains and relationships an AC needs. The methodology glossary
 (‹methodology-glossary›) stands in the config, not here.
+The links are relative to this file, to the glossary under ‹glossaries› and the subdomain map under
+‹problem-space›/<subdomain>/ (with the default config `../glossaries/…` and `subdomains/<subdomain>/…`).
 This comment is not copied into the map.
 -->
 # Domain Map
@@ -15,7 +17,7 @@ This comment is not copied into the map.
 
 | Subdomain | Type | Glossary | Subdomain map | Description |
 |---|---|---|---|---|
-| <subdomain> | <Core \| Supporting \| Generic \| open> | [<file>.md](../glossaries/<file>.md) | [subdomain-map.md](<subdomain>/subdomain-map.md) or – | <what belongs to it in business terms, one sentence> |
+| <subdomain> | <Core \| Supporting \| Generic \| open> | [<file>.md](../glossaries/<file>.md) | [subdomain-map.md](subdomains/<subdomain>/subdomain-map.md) or – | <what belongs to it in business terms, one sentence> |
 
 ## Relationships
 

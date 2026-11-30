@@ -32,8 +32,8 @@ folders) is English as the project config states.
 ## Layout
 
 ```
+‹domain-map›                       subdomains, types, business relationships
 ‹problem-space›/
-  domain-map.md                    subdomains, types, business relationships
   <subdomain>/                     e.g. permits, deadlines (umlauts spelled out)
     subdomain-map.md               business objects, attributes, relationships (assets/subdomain-map.md)
     <business-object>/             only business objects with an aggregate root, e.g. evidence
@@ -47,6 +47,8 @@ folders) is English as the project config states.
         process-<slug>.md          the process its policies belong to (assets/process.md)
     <type-folder>/                 FRs without own business object, e.g. rules of a value
 ```
+
+`‹problem-space›` holds only subdomain folders; stories (`‹requirements›`) and the domain map lie beside it.
 
 The type folder follows the FR type ([functional-requirement-types.md](assets/functional-requirement-types.md)); a
 changed type moves the FR. Which business objects a subdomain has, what they hold and how they relate
